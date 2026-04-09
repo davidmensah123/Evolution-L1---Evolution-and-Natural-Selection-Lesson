@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution by Natural Selection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fefce8;
+            color: #422006;
+            font-size: 1.2rem;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-action {
+            background-color: #854d0e;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: #713f12;
+            transform: scale(1.05);
+        }
+
+        .step-bubble {
+            background: #fef3c7;
+            border: 2px solid #fde047;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            position: relative;
+        }
+
+        .cloze-input {
+            border-bottom: 2px solid #fde047;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            width: 140px;
+            font-weight: 600;
+            color: #854d0e;
+        }
+
+        .data-table input {
+            width: 70px;
+            background: #fffbeb;
+            border: 2px solid #fef3c7;
+            text-align: center;
+            border-radius: 8px;
+            padding: 4px;
+            font-weight: bold;
+        }
+
+        .data-table input:focus {
+            border-color: #d97706;
+            outline: none;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .bar-transition {
+            transition: height 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-height: 4px;
+        }
+
+        .highlight-box {
+            background: #fdf6b2;
+            border-left: 4px solid #eab308;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .beak-card {
+            background: #fffbeb;
+            border: 1px solid #fde047;
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Peppered Moth Simulation Styles */
+        .forest-bg {
+            transition: background-color 2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .moth {
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            transition: opacity 0.5s ease;
+            cursor: default;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto text-center mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-amber-900 mb-4 uppercase tracking-tight">Evolution & Selection</h1>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+            <div class="bg-amber-900 text-white p-6 rounded-2xl shadow-lg border-b-8 border-amber-700">
+                <h2 class="text-xl font-bold mb-2">Learning Objectives</h2>
+                <ul class="list-disc list-inside space-y-1 text-amber-100 text-sm">
+                    <li>Describe the process of natural selection.</li>
+                    <li>Explain how organisms evolve over billions of years.</li>
+                    <li>Analyze experimental models of survival of the fittest.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-amber-500">
+                <h2 class="text-xl font-bold mb-2 text-amber-900">Key Vocabulary</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-semibold">Evolution</span>
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-semibold">Natural Selection</span>
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-semibold">Mutation</span>
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-semibold">Fossil Record</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-16">
+
+        <!-- Section 1: What is Evolution? -->
+        <section class="lesson-card p-8 border-2 border-amber-100">
+            <h2 class="text-3xl font-bold mb-6 text-amber-900">1. Billions of Years in the Making</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <p>Evolution is the process by which simple life-forms (like bacteria and protozoa) developed into complex multicellular organisms over billions of years.</p>
+                    
+                    <div class="highlight-box">
+                        <h4 class="font-bold text-amber-800 mb-2 uppercase text-sm">Darwin's Accepted Theory:</h4>
+                        <p class="text-sm">This theory explains that <strong>small genetic variations</strong> within species over many generations cause them to evolve. In some cases, they become a totally different species.</p>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 mt-4">
+                        <h4 class="font-bold text-amber-800 mb-2 uppercase text-sm">The Fossil Record:</h4>
+                        <p class="text-sm">Fossils are the dead remains of plants and animals which have been buried under <strong>sediments</strong> for millions of years. Scientists use these to piece together the history of life.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <div class="flex justify-center bg-stone-50 p-6 rounded-3xl shadow-inner border border-stone-200">
+                        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="50" y="140" width="300" height="40" fill="#78350f" opacity="0.8" />
+                            <rect x="50" y="100" width="300" height="40" fill="#a16207" opacity="0.6" />
+                            <rect x="50" y="60" width="300" height="40" fill="#d97706" opacity="0.4" />
+                            <g transform="translate(100, 150) scale(0.5)" fill="none" stroke="#451a03" stroke-width="2">
+                                <path d="M0 0 Q20 -20 40 0 T80 0" />
+                                <circle cx="10" cy="0" r="2" fill="#451a03" />
+                                <text x="-20" y="30" font-size="20" fill="#451a03">Ancient Fossil</text>
+                            </g>
+                            <g transform="translate(250, 40)" fill="#166534">
+                                <path d="M0 0 Q10 -20 20 0 L10 20 Z" />
+                                <text x="-30" y="-10" font-size="10" font-weight="bold">Modern Organism</text>
+                            </g>
+                            <path d="M100 130 L250 60" stroke="#854d0e" stroke-width="3" marker-end="url(#arrowhead)" stroke-dasharray="5,5" />
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#854d0e" />
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="p-4 bg-red-50 border border-red-200 rounded-xl">
+                        <h5 class="text-xs font-bold text-red-800 uppercase mb-1">⚠️ Missing Evidence?</h5>
+                        <p class="text-[10px] text-red-700 italic">It is difficult to obtain fossil evidence of the most primitive life forms because they were <strong>soft-bodied</strong> and rarely left remains behind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The 5 Steps of Natural Selection -->
+        <section>
+            <h2 class="text-3xl font-bold mb-8 text-center text-amber-900">2. How Natural Selection Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                <div class="step-bubble">
+                    <span class="absolute -top-4 -left-4 w-8 h-8 bg-amber-900 text-white rounded-full flex items-center justify-center font-bold">1</span>
+                    <h5 class="font-bold text-sm mb-2">Variation</h5>
+                    <p class="text-[10px]">Individuals in a species show variation due to <strong>random mutations</strong>.</p>
+                </div>
+                <div class="step-bubble">
+                    <span class="absolute -top-4 -left-4 w-8 h-8 bg-amber-900 text-white rounded-full flex items-center justify-center font-bold">2</span>
+                    <h5 class="font-bold text-sm mb-2">Competition</h5>
+                    <p class="text-[10px]">Resources are limited. Organisms compete for food, water, and mates.</p>
+                </div>
+                <div class="step-bubble">
+                    <span class="absolute -top-4 -left-4 w-8 h-8 bg-amber-900 text-white rounded-full flex items-center justify-center font-bold">3</span>
+                    <h5 class="font-bold text-sm mb-2">Survival</h5>
+                    <p class="text-[10px]">Individuals with the "best" adaptations are more likely to survive.</p>
+                </div>
+                <div class="step-bubble">
+                    <span class="absolute -top-4 -left-4 w-8 h-8 bg-amber-900 text-white rounded-full flex items-center justify-center font-bold">4</span>
+                    <h5 class="font-bold text-sm mb-2">Reproduction</h5>
+                    <p class="text-[10px]">Survivors reproduce and pass on their <strong>successful genes</strong>.</p>
+                </div>
+                <div class="step-bubble border-amber-900 bg-amber-100">
+                    <span class="absolute -top-4 -left-4 w-8 h-8 bg-amber-900 text-white rounded-full flex items-center justify-center font-bold">5</span>
+                    <h5 class="font-bold text-sm mb-2 text-amber-900">Evolution</h5>
+                    <p class="text-[10px]">Over many generations, the species evolves as favorable traits spread.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Darwin's Adventure & The Finches -->
+        <section class="lesson-card p-8 bg-amber-50/50 border-2 border-amber-200">
+            <h2 class="text-3xl font-bold mb-6 text-amber-900">3. Darwin's Adventure: The Galapagos</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-4">
+                    <p class="text-lg">In 1835, Charles Darwin visited the <strong>Galapagos Islands</strong> on the <em>HMS Beagle</em>. He noticed something fascinating about the local finches: they all looked similar, yet had remarkably different beak shapes depending on which island they lived on.</p>
+                    <div class="bg-white p-6 rounded-2xl border border-amber-200 shadow-sm">
+                        <h4 class="font-bold text-amber-800 mb-2 uppercase text-sm">The Discovery:</h4>
+                        <p class="text-sm">Darwin concluded that the finches shared a common ancestor but had <strong>adapted</strong> to the specific food source available on their island. Those with beaks best suited for the local food survived, while others died out.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Crushing Beak -->
+                    <div class="beak-card">
+                        <svg viewBox="0 0 100 100" class="w-full">
+                            <path d="M20 50 Q40 10 70 45 L70 55 Q40 90 20 50" fill="#334155" /> <!-- Head -->
+                            <path d="M70 40 L95 50 L70 60 Z" fill="#1e293b" /> <!-- Large Nut Beak -->
+                            <circle cx="50" cy="45" r="3" fill="white" />
+                        </svg>
+                        <p class="text-[10px] font-bold mt-2">Large/Thick Beak</p>
+                        <div class="flex justify-center mt-2 text-xl">🥜</div>
+                        <p class="text-[8px] uppercase tracking-tighter mt-1">Nuts & Seeds</p>
+                    </div>
+                    <!-- Probing Beak -->
+                    <div class="beak-card">
+                        <svg viewBox="0 0 100 100" class="w-full">
+                            <path d="M20 50 Q40 20 60 45 L60 55 Q40 80 20 50" fill="#334155" />
+                            <path d="M60 48 L98 50 L60 52 Z" fill="#1e293b" /> <!-- Needle Beak -->
+                            <circle cx="45" cy="45" r="3" fill="white" />
+                        </svg>
+                        <p class="text-[10px] font-bold mt-2">Thin/Pointed Beak</p>
+                        <div class="flex justify-center mt-2 text-xl">🐛</div>
+                        <p class="text-[8px] uppercase tracking-tighter mt-1">Insects</p>
+                    </div>
+                    <!-- Grasping Beak -->
+                    <div class="beak-card">
+                        <svg viewBox="0 0 100 100" class="w-full">
+                            <path d="M20 50 Q40 20 60 45 L60 55 Q40 80 20 50" fill="#334155" />
+                            <path d="M60 45 Q85 45 90 55 L60 60 Z" fill="#1e293b" /> <!-- Cactus Beak -->
+                            <circle cx="45" cy="45" r="3" fill="white" />
+                        </svg>
+                        <p class="text-[10px] font-bold mt-2">Curved Beak</p>
+                        <div class="flex justify-center mt-2 text-xl">🌵</div>
+                        <p class="text-[8px] uppercase tracking-tighter mt-1">Cactus/Fruit</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The Beak Model Lab -->
+        <section class="lesson-card p-8 bg-stone-100 border-2 border-stone-200">
+            <h2 class="text-3xl font-bold mb-4 text-stone-800">4. Beak Shape Data Lab</h2>
+            <p class="text-sm mb-6 italic">Task: Calculate the totals for each tool. As you type, the scaled bar graph will be drawn concurrently at the bottom of the table.</p>
+            
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left data-table bg-white rounded-xl overflow-hidden shadow-sm border-collapse">
+                        <thead class="bg-stone-800 text-white uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3">Food Type</th>
+                                <th class="p-3 text-center">Binder Clip</th>
+                                <th class="p-3 text-center">Forceps</th>
+                                <th class="p-3 text-center">Spoon</th>
+                                <th class="p-3 text-center">Chopsticks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <tr><td class="p-3 font-bold">Marshmallows</td><td class="text-center">6</td><td class="text-center">20</td><td class="text-center">16</td><td class="text-center">9</td></tr>
+                            <tr><td class="p-3 font-bold">Rice Grains</td><td class="text-center">1</td><td class="text-center">4</td><td class="text-center">25</td><td class="text-center">5</td></tr>
+                            <tr><td class="p-3 font-bold">Dry Beans</td><td class="text-center">2</td><td class="text-center">8</td><td class="text-center">15</td><td class="text-center">3</td></tr>
+                            <tr><td class="p-3 font-bold">Spaghetti</td><td class="text-center">1</td><td class="text-center">3</td><td class="text-center">14</td><td class="text-center">2</td></tr>
+                            
+                            <!-- Totals Inputs -->
+                            <tr class="bg-amber-50">
+                                <td class="p-3 font-bold text-amber-900 uppercase">Total Food</td>
+                                <td class="text-center py-4"><input type="number" id="total-clip" oninput="updateGraph()" placeholder="0"></td>
+                                <td class="text-center py-4"><input type="number" id="total-forceps" oninput="updateGraph()" placeholder="0"></td>
+                                <td class="text-center py-4"><input type="number" id="total-spoon" oninput="updateGraph()" placeholder="0"></td>
+                                <td class="text-center py-4"><input type="number" id="total-sticks" oninput="updateGraph()" placeholder="0"></td>
+                            </tr>
+
+                            <!-- CONCURRENT BAR GRAPH ROW -->
+                            <tr class="bg-white">
+                                <td class="p-3 font-bold text-stone-400 uppercase border-r border-stone-100">Selection Pressure</td>
+                                <td class="align-bottom p-0 border-r border-stone-100 h-40">
+                                    <div class="flex flex-col items-center justify-end h-40 w-full pb-2 px-2">
+                                        <div id="bar-clip" class="w-full bg-red-400 rounded-t bar-transition" style="height: 0%"></div>
+                                    </div>
+                                </td>
+                                <td class="align-bottom p-0 border-r border-stone-100 h-40">
+                                    <div class="flex flex-col items-center justify-end h-40 w-full pb-2 px-2">
+                                        <div id="bar-forceps" class="w-full bg-blue-400 rounded-t bar-transition" style="height: 0%"></div>
+                                    </div>
+                                </td>
+                                <td class="align-bottom p-0 border-r border-stone-100 h-40">
+                                    <div class="flex flex-col items-center justify-end h-40 w-full pb-2 px-2">
+                                        <div id="bar-spoon" class="w-full bg-green-500 rounded-t bar-transition" style="height: 0%"></div>
+                                    </div>
+                                </td>
+                                <td class="align-bottom p-0 h-40">
+                                    <div class="flex flex-col items-center justify-end h-40 w-full pb-2 px-2">
+                                        <div id="bar-sticks" class="w-full bg-purple-400 rounded-t bar-transition" style="height: 0%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 items-center justify-between">
+                    <div class="flex gap-4">
+                        <button onclick="calculateSelection()" class="btn-action shadow-lg">Verify Totals</button>
+                        <button onclick="resetLab()" class="text-sm underline text-stone-500">Reset Data</button>
+                    </div>
+                    <div id="lab-feedback" class="text-center text-sm font-bold min-h-[1.5rem]"></div>
+                </div>
+
+                <!-- Analysis Area -->
+                <div id="analysis-questions" class="hidden space-y-4 p-8 bg-white rounded-3xl border-2 border-amber-200 shadow-xl">
+                    <h4 class="font-bold text-amber-900 text-xl">Analysis Task:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-4">
+                            <div>
+                                <p class="font-bold mb-2">1. Which beak model shape is most adapted to this habitat?</p>
+                                <select id="ans-adapted" class="p-2 border rounded-lg bg-amber-50 w-full outline-none focus:ring-2 ring-amber-400">
+                                    <option value="">--Select--</option>
+                                    <option value="spoon">Spoon</option>
+                                    <option value="clip">Binder Clip</option>
+                                    <option value="forceps">Forceps</option>
+                                    <option value="sticks">Chopsticks</option>
+                                </select>
+                            </div>
+                            <div>
+                                <p class="font-bold mb-2">2. Which beak model shape is likely to go extinct?</p>
+                                <select id="ans-extinct" class="p-2 border rounded-lg bg-amber-50 w-full outline-none focus:ring-2 ring-amber-400">
+                                    <option value="">--Select--</option>
+                                    <option value="spoon">Spoon</option>
+                                    <option value="clip">Binder Clip</option>
+                                    <option value="forceps">Forceps</option>
+                                    <option value="sticks">Chopsticks</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex flex-col justify-end">
+                            <button onclick="checkAnalysis()" class="w-full bg-amber-600 text-white py-4 rounded-xl font-bold hover:bg-amber-700 transition">Check Analysis Answers</button>
+                            <p id="analysis-feedback" class="font-bold text-center mt-4 h-6"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Peppered Moth Simulation -->
+        <section class="lesson-card p-8 border-2 border-slate-200">
+            <h2 class="text-3xl font-bold mb-6 text-slate-800">5. Case Study: The Peppered Moth</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <p class="text-lg">Before the Industrial Revolution, light-colored peppered moths were well-camouflaged against lichen-covered trees. When pollution turned trees black with soot, the population shifted.</p>
+                    <div class="bg-slate-100 p-4 rounded-xl border border-slate-300">
+                        <h4 class="font-bold text-slate-700 mb-2 uppercase text-sm">Predation & Selection:</h4>
+                        <p class="text-sm mb-4"><strong>Birds eat the moths</strong> that stand out. Toggle the environment to see how birds drive extinction for poorly camouflaged moths.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="setEnvironment('clean')" id="btn-clean" class="px-4 py-2 rounded-lg bg-green-600 text-white font-bold text-xs ring-2 ring-offset-2 ring-green-600">Clean Air (Lichens)</button>
+                            <button onclick="setEnvironment('polluted')" id="btn-polluted" class="px-4 py-2 rounded-lg bg-slate-800 text-white font-bold text-xs opacity-50">Industrial Soot</button>
+                            <button onclick="resetMoths()" class="px-4 py-2 rounded-lg bg-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-300 transition">Reset Population</button>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white border rounded-xl shadow-sm text-sm space-y-2">
+                        <p class="flex justify-between"><span>White Moths (Survivors):</span> <span id="white-count" class="font-bold text-green-600">10</span></p>
+                        <p class="flex justify-between"><span>Black Moths (Near Extinction):</span> <span id="black-count" class="font-bold text-red-600">10</span></p>
+                    </div>
+                    <p class="text-xs text-slate-500 italic">Notice: When birds can see the moths easily, they eat them until that variation becomes extinct in the area.</p>
+                </div>
+                <div class="relative h-64 w-full bg-slate-200 rounded-3xl forest-bg border-4 border-white shadow-xl" id="forest">
+                    <!-- Moths will be generated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Plenary Summary -->
+        <section class="lesson-card p-8 bg-amber-900 text-white">
+            <h2 class="text-3xl font-bold mb-8 text-amber-300 text-center">Plenary: Core Knowledge Check</h2>
+            <div class="leading-relaxed text-amber-100 space-y-6 max-w-4xl mx-auto text-sm">
+                <p>Evolution is the development of simple life-forms into <input type="text" data-ans="complex" class="cloze-input"> organisms over billions of years. Evidence for this is found in the <input type="text" data-ans="fossil" class="cloze-input"> record.</p>
+                <p>Individuals show variation caused by random <input type="text" data-ans="mutations" class="cloze-input">. Because resources are limited, organisms must <input type="text" data-ans="compete" class="cloze-input"> for survival. The individuals that are best <input type="text" data-ans="adapted" class="cloze-input"> survive and <input type="text" data-ans="reproduce" class="cloze-input">.</p>
+                <p>These survivors pass on their successful <input type="text" data-ans="genes" class="cloze-input">. This process is called <input type="text" data-ans="natural" class="cloze-input"> selection, or "Survival of the <input type="text" data-ans="fittest" class="cloze-input">."</p>
+            </div>
+            <div class="mt-12 text-center">
+                <button onclick="checkPlenary()" class="btn-action bg-amber-500 hover:bg-amber-400 shadow-xl">Submit Final Check</button>
+                <div id="plenary-score" class="mt-6 text-2xl font-bold text-amber-300"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto mt-16 py-8 text-center text-stone-500 border-t border-stone-200">
+        <p>© 2024 Biology Interactive Series - Evolution Module</p>
+    </footer>
+
+    <script>
+        const correctTotals = { clip: 10, forceps: 35, spoon: 70, sticks: 19 };
+
+        function updateGraph() {
+            const getVal = (id) => {
+                const val = parseInt(document.getElementById(id).value);
+                return isNaN(val) ? 0 : Math.max(0, val);
+            };
+            
+            const uClip = getVal('total-clip');
+            const uForceps = getVal('total-forceps');
+            const uSpoon = getVal('total-spoon');
+            const uSticks = getVal('total-sticks');
+
+            const maxRef = 75;
+
+            document.getElementById('bar-clip').style.height = `${Math.min(100, (uClip / maxRef) * 100)}%`;
+            document.getElementById('bar-forceps').style.height = `${Math.min(100, (uForceps / maxRef) * 100)}%`;
+            document.getElementById('bar-spoon').style.height = `${Math.min(100, (uSpoon / maxRef) * 100)}%`;
+            document.getElementById('bar-sticks').style.height = `${Math.min(100, (uSticks / maxRef) * 100)}%`;
+        }
+
+        function calculateSelection() {
+            const uClip = parseInt(document.getElementById('total-clip').value) || 0;
+            const uForceps = parseInt(document.getElementById('total-forceps').value) || 0;
+            const uSpoon = parseInt(document.getElementById('total-spoon').value) || 0;
+            const uSticks = parseInt(document.getElementById('total-sticks').value) || 0;
+
+            const feedback = document.getElementById('lab-feedback');
+
+            if (uClip === correctTotals.clip && uForceps === correctTotals.forceps && 
+                uSpoon === correctTotals.spoon && uSticks === correctTotals.sticks) {
+                feedback.innerHTML = "<span class='text-green-600'>✓ Correct Math! The graph correctly represents the survival rates. Now complete the analysis tasks below.</span>";
+                document.getElementById('analysis-questions').classList.remove('hidden');
+            } else {
+                feedback.innerHTML = "<span class='text-red-500'>Double check your additions! Hint: Binder Clip is 6+1+2+1.</span>";
+                document.getElementById('analysis-questions').classList.add('hidden');
+            }
+        }
+
+        function checkAnalysis() {
+            const adapted = document.getElementById('ans-adapted').value;
+            const extinct = document.getElementById('ans-extinct').value;
+            const feedback = document.getElementById('analysis-feedback');
+
+            if (adapted === 'spoon' && extinct === 'clip') {
+                feedback.innerHTML = "<span class='text-green-600 font-bold'>✓ Perfect Analysis!</span>";
+            } else {
+                feedback.innerHTML = "<span class='text-red-500 font-bold'>Look at the bar graph: the highest bar is best adapted.</span>";
+            }
+        }
+
+        function resetLab() {
+            document.querySelectorAll('.data-table input').forEach(i => i.value = '');
+            updateGraph();
+            document.getElementById('lab-feedback').innerText = '';
+            document.getElementById('analysis-questions').classList.add('hidden');
+        }
+
+        // Moth Simulation Logic
+        const forest = document.getElementById('forest');
+        let moths = [];
+        let envMode = 'clean';
+        let huntingInterval = null;
+
+        function createMoths() {
+            forest.innerHTML = '';
+            moths = [];
+            for (let i = 0; i < 20; i++) {
+                const type = i < 10 ? 'white' : 'black';
+                const m = document.createElement('div');
+                m.className = 'moth';
+                m.style.left = Math.random() * 90 + '%';
+                m.style.top = Math.random() * 85 + '%';
+                m.innerHTML = `
+                    <svg viewBox="0 0 100 60">
+                        <path d="M10 30 Q30 0 50 30 T90 30" fill="${type === 'white' ? '#f8fafc' : '#1e293b'}" stroke="#444" stroke-width="1"/>
+                        <path d="M10 30 Q30 60 50 30 T90 30" fill="${type === 'white' ? '#f8fafc' : '#1e293b'}" stroke="#444" stroke-width="1"/>
+                    </svg>
+                `;
+                forest.appendChild(m);
+                moths.push({ el: m, type: type, alive: true });
+            }
+            updateCounts();
+        }
+
+        function resetMoths() {
+            if (huntingInterval) clearInterval(huntingInterval);
+            createMoths();
+            startHunting();
+        }
+
+        function setEnvironment(mode) {
+            envMode = mode;
+            if (mode === 'clean') {
+                forest.style.backgroundColor = '#ecfccb'; // Light green/lichen
+                document.getElementById('btn-clean').style.opacity = '1';
+                document.getElementById('btn-clean').classList.add('ring-2');
+                document.getElementById('btn-polluted').style.opacity = '0.5';
+                document.getElementById('btn-polluted').classList.remove('ring-2');
+            } else {
+                forest.style.backgroundColor = '#334155'; // Dark soot
+                document.getElementById('btn-polluted').style.opacity = '1';
+                document.getElementById('btn-polluted').classList.add('ring-2');
+                document.getElementById('btn-clean').style.opacity = '0.5';
+                document.getElementById('btn-clean').classList.remove('ring-2');
+            }
+            startHunting();
+        }
+
+        function startHunting() {
+            if (huntingInterval) clearInterval(huntingInterval);
+            
+            huntingInterval = setInterval(() => {
+                // Find a target that is NOT camouflaged (birds spot them)
+                const vulnerable = moths.filter(m => m.alive && (
+                    (envMode === 'clean' && m.type === 'black') || 
+                    (envMode === 'polluted' && m.type === 'white')
+                ));
+
+                if (vulnerable.length > 0) {
+                    const target = vulnerable[Math.floor(Math.random() * vulnerable.length)];
+                    target.alive = false;
+                    target.el.style.opacity = '0';
+                    updateCounts();
+                } else {
+                    clearInterval(huntingInterval);
+                }
+            }, 1000);
+        }
+
+        function updateCounts() {
+            const w = moths.filter(m => m.type === 'white' && m.alive).length;
+            const b = moths.filter(m => m.type === 'black' && m.alive).length;
+            document.getElementById('white-count').innerText = w;
+            document.getElementById('black-count').innerText = b;
+            
+            if (w === 0 && envMode === 'polluted') {
+                document.getElementById('white-count').innerHTML = "0 <span class='text-[10px] uppercase'>(Extinct locally)</span>";
+            }
+            if (b === 0 && envMode === 'clean') {
+                document.getElementById('black-count').innerHTML = "0 <span class='text-[10px] uppercase'>(Extinct locally)</span>";
+            }
+        }
+
+        function checkPlenary() {
+            let score = 0;
+            const inputs = document.querySelectorAll('.cloze-input');
+            inputs.forEach(input => {
+                const val = input.value.trim().toLowerCase();
+                const ans = input.dataset.ans.toLowerCase();
+                if (val === ans) {
+                    input.style.backgroundColor = "#d1fae5";
+                    input.style.borderColor = "#10b981";
+                    score++;
+                } else {
+                    input.style.backgroundColor = "#fee2e2";
+                    input.style.borderColor = "#ef4444";
+                }
+            });
+            document.getElementById('plenary-score').innerText = `Final Score: ${score} / ${inputs.length}`;
+        }
+
+        window.onload = () => {
+            createMoths();
+        }
+    </script>
+</body>
+</html>
